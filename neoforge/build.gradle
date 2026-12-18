@@ -1,0 +1,27 @@
+base.archivesName = 'FluxNetworks-neoforge'
+sourceSets.main {
+    java.srcDir project(':common').file('src/main/java')
+    resources.srcDir project(':common').file('src/main/resources')
+}
+neoForge {
+    version = project.neo_version
+    runs {
+        client { client() }
+        server { server(); programArgument '--nogui' }
+        gameTestServer {
+            type = 'gameTestServer'
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'fluxnetworks'
+        }
+    }
+    mods { fluxnetworks { sourceSet sourceSets.main } }
+}
+dependencies {
+    compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
+    compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
+    compileOnly 'top.theillusivec4.curios:curios-neoforge:17.0.2+26.3:api'
+    compileOnly 'mcjty.theoneprobe:theoneprobe:26.3_neo-16.0.2-3:api'
+}
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('META-INF/neoforge.mods.toml') { expand version: project.version }
+}

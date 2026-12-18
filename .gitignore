@@ -24,3 +24,5 @@ classes
 *.psd
 resource
 src/generated/resources/.cache
+logs/
+run-*/

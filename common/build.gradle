@@ -1,0 +1,2 @@
+neoForge { neoFormVersion = project.neoform_version }
+base.archivesName = 'FluxNetworks-common'
