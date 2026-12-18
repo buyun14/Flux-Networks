@@ -1,3 +1,11 @@
+### 9.0.0-alpha.1+mc26.3 · Community pre-release
+
+* Port Flux Networks to Minecraft 26.3 and NeoForge 26.3.0.119 with Java 25.
+* Rebuild interdimensional routing with transactional energy transfers, cached connections, storage tiers, wireless charging and persistent chunk tickets.
+* Add server-side sessions, network roles, configurators and English / Simplified Chinese screens.
+* Verify JEI recipes and Mekanism energy transfer. See [test results and limits](docs/TESTING.md).
+* Use a fresh world. This branch does not migrate previous Flux Networks saves.
+
 ### Changelog 1.21.1-8.0.0 (2025-01-14)
 * Change network protocol to 800
 * Make the initial network ID sparse to avoid ID conflicts in multi-world server
