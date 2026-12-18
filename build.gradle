@@ -15,7 +15,7 @@ subprojects {
         maven { url = 'https://maven.neoforged.net/releases' }
         maven { url = 'https://maven.blamejared.com/' }
         maven { url = 'https://maven.theillusivec4.top/' }
-        maven { url = 'https://maven.k-4u.nl' }
+        maven { url = 'https://modmaven.dev' }
     }
     tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
     tasks.withType(Jar).configureEach { from rootProject.file('LICENSE') }

@@ -8,7 +8,7 @@ modId="fluxnetworks"
 version="${version}"
 displayName="Flux Networks"
 displayURL="https://github.com/buyun14/Flux-Networks/tree/mc/26.3"
-logoFile="assets/fluxnetworks/icon.png"
+iconFile="assets/fluxnetworks/icon.png"
 authors="Sonar Sonic, BloCamLimb, buyun14 and contributors"
 description='''Wireless energy networks for Minecraft 26.3. Community port.'''
 

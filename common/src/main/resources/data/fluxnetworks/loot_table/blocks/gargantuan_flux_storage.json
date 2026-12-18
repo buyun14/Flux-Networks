@@ -3,28 +3,24 @@
   "pools": [
     {
       "bonus_rolls": 0.0,
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        }
-      ],
       "entries": [
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "function": "minecraft:copy_components",
-              "include": [
-                "fluxnetworks:device_config",
-                "fluxnetworks:stored_energy"
-              ],
-              "source": "block_entity"
-            }
-          ],
-          "name": "fluxnetworks:gargantuan_flux_storage"
+          "name": "fluxnetworks:gargantuan_flux_storage",
+          "modifier": {
+            "type": "minecraft:copy_components",
+            "include": [
+              "fluxnetworks:device_config",
+              "fluxnetworks:stored_energy"
+            ],
+            "source": "block_entity"
+          }
         }
       ],
-      "rolls": 1.0
+      "rolls": 1.0,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
     }
   ],
   "random_sequence": "fluxnetworks:blocks/gargantuan_flux_storage"
