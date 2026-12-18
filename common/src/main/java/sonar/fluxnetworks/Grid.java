@@ -39,6 +39,9 @@ public final class Grid {
     public final long[] history = new long[48];
     public int cursor, micros;
     private long nanos, peak;
+    public long averageIn, averageOut;
+    private double windowIn, windowOut;
+    private int samples;
 
     public void join(Port port) { if (ports.add(port)) invalidate(); }
     public void leave(Port port) { if (ports.remove(port)) invalidate(); }
@@ -69,9 +72,16 @@ public final class Grid {
         input = output = 0;
         if (sleep > 0) sleep--;
         else transfer();
+        windowIn += input;
+        windowOut += output;
+        samples++;
         peak = Math.max(peak, Math.max(input, output));
         nanos += System.nanoTime() - start;
         if (time % 20 == 0) {
+            averageIn = (long)(windowIn / samples);
+            averageOut = (long)(windowOut / samples);
+            windowIn = windowOut = 0;
+            samples = 0;
             history[cursor] = peak;
             cursor = (cursor + 1) % history.length;
             micros = (int) (nanos / 20000);

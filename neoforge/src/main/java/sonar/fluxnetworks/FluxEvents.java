@@ -14,6 +14,17 @@ import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.LeftClickBlock;
 
 final class FluxEvents {
+    static void protect(net.neoforged.neoforge.event.level.block.BreakBlockEvent event) {
+        if (event.getPlayer() instanceof net.minecraft.server.level.ServerPlayer player
+                && event.getState().getBlock() instanceof DeviceBlock
+                && event.getLevel().getBlockEntity(event.getPos()) instanceof DeviceEntity d
+                && d.network != null && !Terminals.allowed(player, d.network)) {
+            event.setCanceled(true);
+            event.setNotifyClient(true);
+            player.sendSystemMessage(net.minecraft.network.chat.Component.translatable("flux.denied"));
+        }
+    }
+
     static void crush(LeftClickBlock event) {
         if (event.getAction() != LeftClickBlock.Action.START || !(event.getLevel() instanceof ServerLevel level)
                 || !Config.DUST.get()) return;

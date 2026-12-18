@@ -35,6 +35,7 @@ final class Terminals {
     private final List<GlobalPos> positions = new ArrayList<>();
     private final List<UUID> members = new ArrayList<>();
     private boolean busy;
+    private Meter lastMeter;
 
     private Terminals(ServerPlayer p, DeviceEntity d, InteractionHand hand) {
         player = p;
@@ -103,7 +104,11 @@ final class Terminals {
     private void tab(Tab t) { tab = t; filter = ""; page = 0; }
 
     private void accept(Action a) {
-        if (a.op() == Op.CLOSE || !valid()) { OPEN.remove(player.getUUID()); return; }
+        if (a.op() == Op.CLOSE || !valid()) {
+            OPEN.remove(player.getUUID());
+            if (a.op() != Op.CLOSE && !player.hasDisconnected()) view(false, "closed");
+            return;
+        }
         if (busy) return;
         if (a.op() == Op.SELECT || a.op() == Op.CREATE || a.op() == Op.EDIT) {
             var target = data.all.get(a.id());
@@ -268,6 +273,7 @@ final class Terminals {
                 | (device != null && !device.kind.storage() && Config.CHUNKS.get()?8:0),
                 w != null && net != null && w.network() == net.id ? w.slots() : 0,
                 rows.subList(from, Math.min(from+Protocol.ROWS, rows.size())), page, rows.size(), feedback));
+        lastMeter = null;
         meter();
     }
 
@@ -276,7 +282,11 @@ final class Terminals {
         var g = net.grid;
         long[] samples = new long[tab == Tab.STATS ? g.history.length : 0];
         for (int i = 0; i < samples.length; i++) samples[i] = g.history[(i+g.cursor)%samples.length];
-        PacketDistributor.sendToPlayer(player, new Meter(id, g.input, g.output, g.storage, g.capacity, g.buffer,
-                g.size(), g.micros, device == null ? 0 : device.port().flow, device == null ? 0 : device.port().energy, samples));
+        var next = new Meter(id, g.averageIn, g.averageOut, g.storage, g.capacity, g.buffer,
+                g.size(), g.micros, device == null ? 0 : device.port().flow, device == null ? 0 : device.port().energy, samples);
+        if (!next.sameReadings(lastMeter)) {
+            PacketDistributor.sendToPlayer(player, next);
+            lastMeter = next;
+        }
     }
 }

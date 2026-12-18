@@ -22,6 +22,21 @@ final class Configurator extends Item {
         }
         ItemStack tool = ctx.getItemInHand();
         String result = "denied";
+        if (tool.is(FluxNetworks.ADMIN.get())) {
+            if (!Terminals.operator(sp)) {
+                sp.sendSystemMessage(Component.translatable("flux.denied"));
+                return InteractionResult.FAIL;
+            }
+            if (sp.isShiftKeyDown() && d.kind.storage()) {
+                d.port().energy = d.port().capacity;
+                d.setChanged();
+                d.wake();
+                d.updateVisuals();
+                return InteractionResult.SUCCESS;
+            }
+            Terminals.open(sp, d, null);
+            return InteractionResult.SUCCESS;
+        }
         if (d.network == null || Terminals.allowed(sp, d.network)) {
             var settings = tool.get(FluxNetworks.SETTINGS.get());
             if (sp.isShiftKeyDown()) {

@@ -1,7 +1,6 @@
 modLoader="javafml"
 loaderVersion="[4,)"
 license="MIT"
-issueTrackerURL="https://github.com/buyun14/Flux-Networks/issues"
 
 [[mods]]
 modId="fluxnetworks"

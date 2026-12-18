@@ -86,12 +86,17 @@ public final class FluxNetworks {
             e.registerBlockEntity(LongEnergy.BLOCK, type, (d, side) -> d.inlet);
         });
         bus.addListener(Terminals::register);
+        bus.addListener((net.neoforged.fml.event.lifecycle.InterModEnqueueEvent e) -> {
+            if (net.neoforged.fml.ModList.get().isLoaded("theoneprobe"))
+                net.neoforged.fml.InterModComms.sendTo("theoneprobe", "getTheOneProbe", () -> new ProbeIntegration());
+        });
         NeoForge.EVENT_BUS.addListener((ServerTickEvent.Post e) -> {
             var server = e.getServer();
             Networks.get(server).all.values().forEach(n -> n.grid.tick(server.getTickCount()));
             Terminals.tick(server);
         });
         NeoForge.EVENT_BUS.addListener(FluxEvents::crush);
+        NeoForge.EVENT_BUS.addListener(FluxEvents::protect);
         NeoForge.EVENT_BUS.addListener(FluxEvents::commands);
         NeoForge.EVENT_BUS.addListener(Terminals::stop);
     }

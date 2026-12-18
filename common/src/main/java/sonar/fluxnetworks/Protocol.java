@@ -59,6 +59,12 @@ public final class Protocol {
         public static final Type<Meter> TYPE = new Type<>(Identifier.fromNamespaceAndPath("fluxnetworks", "meter"));
         public static final StreamCodec<FriendlyByteBuf, Meter> CODEC = CustomPacketPayload.codec(Meter::write, Meter::new);
         public Type<Meter> type() { return TYPE; }
+        public boolean sameReadings(Meter other) {
+            return other != null && session == other.session && input == other.input && output == other.output
+                    && stored == other.stored && capacity == other.capacity && buffer == other.buffer
+                    && count == other.count && micros == other.micros && flow == other.flow && energy == other.energy
+                    && java.util.Arrays.equals(history, other.history);
+        }
         private Meter(FriendlyByteBuf b) {
             this(b.readVarInt(), b.readVarLong(), b.readVarLong(), b.readVarLong(), b.readVarLong(),
                     b.readVarLong(), b.readVarInt(), b.readVarInt(), b.readLong(), b.readVarLong(), b.readLongArray());

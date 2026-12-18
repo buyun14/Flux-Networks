@@ -10,6 +10,7 @@ neoForge {
         server { server(); programArgument '--nogui' }
         gameTestServer {
             type = 'gameTestServer'
+            gameDirectory = project.file("build/gametest")
             systemProperty "fluxnetworks.tests", "true"
             systemProperty 'neoforge.enabledGameTestNamespaces', 'fluxnetworks'
         }

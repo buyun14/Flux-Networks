@@ -1,2 +1,13 @@
 neoForge { neoFormVersion = project.neoform_version }
 base.archivesName = 'FluxNetworks-common'
+
+dependencies {
+    testImplementation 'org.junit.jupiter:junit-jupiter-api:6.1.3'
+    testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:6.1.3'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:6.1.3'
+}
+test { useJUnitPlatform() }
+tasks.register('benchmark', JavaExec) {
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'sonar.fluxnetworks.GridBenchmark'
+}
